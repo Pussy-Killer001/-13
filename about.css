@@ -1,0 +1,177 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f6f9;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.head {
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.head a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #333;
+}
+
+.tusha {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Карточка профиля с аватаркой */
+.profile-card {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.profile-info h3 {
+    color: #8c8c8c;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: 1px;
+}
+
+.profile-card h1 {
+    margin: 0 0 0.5rem 0;
+    color: #1a1a1a;
+    font-size: 2.2rem;
+}
+
+#profile-job {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.profile-meta {
+    display: flex;
+    gap: 1.5rem;
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+}
+
+.profile-avatar img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Карточка статистики */
+.stats-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.stats-card h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: #1a1a1a;
+}
+
+.stats-card p.subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    text-align: center;
+}
+
+.stat-item {
+    background: #f8f9fa;
+    padding: 1.2rem;
+    border-radius: 12px;
+}
+
+.stat-item .icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-item .number {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+}
+
+.stat-item .label {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.2;
+}
+
+/* Таблица «Информация обо мне» */
+.info-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.info-card h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 0.8rem 1.5rem;
+    align-items: baseline;
+    font-size: 0.95rem;
+}
+
+.info-label {
+    color: #666;
+}
+
+.info-value {
+    color: #1a1a1a;
+}
+
+.back-link {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}

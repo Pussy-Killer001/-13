@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="about.css">
+    <title>Обо мне — Growing Landing</title>
+</head>
+<body>
+    <header class="head">
+        <a href="index.html">← На главную</a>
+    </header>
+
+    <main class="tusha">
+        <!-- Блок профиля с аватаркой -->
+        <section class="profile-card">
+            <div class="profile-top">
+                <div class="profile-info">
+                    <h3>ОБО МНЕ</h3>
+                    <h1 id="profile-name">Загрузка...</h1>
+                    <div id="profile-job">Веб-разработчик</div>
+                    <div class="profile-meta">
+                        <span id="profile-city">Кара-Балта</span>
+                        <span id="currentAge">18 лет</span>
+                        <span id="profile-status">🎓 Студент</span>
+                    </div>
+                </div>
+                <div class="profile-avatar">
+                    <img src="images (1).jpg" alt="Аватарка Ростислава">
+                </div>
+            </div>
+            <p id="bio-preview" style="color: #444; margin-top: 1.5rem;"></p>
+        </section>
+
+        <!-- Блок статистики с иконками -->
+        <section class="stats-card">
+            <h2>Моя статистика</h2>
+            <p class="subtitle">Немного цифр о моём обучении и проектах</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="icon">📁</div>
+                    <div class="number" id="stats-all-projects">7</div>
+                    <div class="label">Всего проектов (завершено + новые)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon">✅</div>
+                    <div class="number" id="stats-completed">5</div>
+                    <div class="label">Завершено проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon">📊</div>
+                    <div class="number" id="stats-avg">1.4</div>
+                    <div class="label">В среднем в месяц</div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon">📅</div>
+                    <div class="number" id="stats-months">6</div>
+                    <div class="label">Месяцев обучения</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Информация обо мне» -->
+        <section class="info-card">
+            <h2>Информация обо мне</h2>
+            <div class="info-grid">
+                <div class="info-label">Имя:</div>
+                <div class="info-value" id="info-name">Ростислав</div>
+
+                <div class="info-label">Профессия:</div>
+                <div class="info-value" id="info-job">веб-разработчик</div>
+
+                <div class="info-label">Город:</div>
+                <div class="info-value" id="info-city">Кара-Балта</div>
+
+                <div class="info-label">Возраст:</div>
+                <div class="info-value" id="info-age">18 лет</div>
+
+                <div class="info-label">Студент:</div>
+                <div class="info-value" id="info-student">Да</div>
+
+                <div class="info-label">Описание:</div>
+                <div class="info-value" id="info-desc">Загрузка описания...</div>
+            </div>
+        </section>
+
+        <a href="index.html" class="back-link">← На главную</a>
+    </main>
+
+    <script src="script1.js" defer></script>
+</body>
+</html>
