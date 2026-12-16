@@ -882,3 +882,262 @@ if (showMoreBtn) {
 }
 
 updateProjects();
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const phoneInput = document.querySelector("#contact-phone");
+const serviceSelect = document.querySelector("#contact-service");
+const messageInput = document.querySelector("#contact-message");
+const agreementInput = document.querySelector("#contact-agreement");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const serviceError = document.querySelector("#service-error");
+const messageError = document.querySelector("#message-error");
+const agreementError = document.querySelector("#agreement-error");
+
+const messageCounter = document.querySelector("#message-counter");
+const formFeedback = document.querySelector("#form-feedback");
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^\+996\d{9}$/;
+
+function showResult(input, errorEl, message) {
+    if (errorEl) {
+        errorEl.textContent = message;
+    }
+    const isInvalid = message !== "";
+    if (input) {
+        input.classList.toggle("invalid", isInvalid);
+        input.classList.toggle("valid", !isInvalid);
+        input.setAttribute("aria-invalid", String(isInvalid));
+    }
+    return !isInvalid;
+}
+
+function validateName() {
+    if (!nameInput) return false;
+    const trimmed = nameInput.value.trim();
+    if (!trimmed) {
+        return showResult(nameInput, nameError, "Введите ваше имя");
+    }
+    if (trimmed.length < 2 || trimmed.length > 50) {
+        return showResult(nameInput, nameError, "Имя должно содержать от 2 до 50 символов");
+    }
+    if (!nameRe.test(trimmed)) {
+        return showResult(nameInput, nameError, "Имя может содержать только буквы, пробел и дефис");
+    }
+    return showResult(nameInput, nameError, "");
+}
+
+function validateEmail() {
+    if (!emailInput) return false;
+    const trimmed = emailInput.value.trim();
+    if (!trimmed) {
+        return showResult(emailInput, emailError, "Введите email");
+    }
+    if (!emailRe.test(trimmed)) {
+        return showResult(emailInput, emailError, "Введите корректный email");
+    }
+    return showResult(emailInput, emailError, "");
+}
+
+function validatePhone() {
+    if (!phoneInput) return false;
+    const cleaned = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    if (!cleaned) {
+        return showResult(phoneInput, phoneError, "Введите номер телефона в формате +996 (700) 123-456");
+    }
+    if (!phoneRe.test(cleaned)) {
+        return showResult(phoneInput, phoneError, "Номер должен начинаться с +996 и содержать 9 цифр");
+    }
+    return showResult(phoneInput, phoneError, "");
+}
+
+function validateService() {
+    if (!serviceSelect) return false;
+    if (!serviceSelect.value) {
+        return showResult(serviceSelect, serviceError, "Выберите услугу из списка");
+    }
+    return showResult(serviceSelect, serviceError, "");
+}
+
+function validateMessage() {
+    if (!messageInput) return false;
+    const trimmed = messageInput.value.trim();
+    if (!trimmed) {
+        return showResult(messageInput, messageError, "Введите сообщение о проекте");
+    }
+    if (trimmed.length < 10) {
+        return showResult(messageInput, messageError, "Сообщение должно содержать не менее 10 символов");
+    }
+    if (trimmed.length > 500) {
+        return showResult(messageInput, messageError, "Сообщение не должно превышать 500 символов");
+    }
+    return showResult(messageInput, messageError, "");
+}
+
+function validateAgreement() {
+    if (!agreementInput) return false;
+    if (!agreementInput.checked) {
+        return showResult(agreementInput, agreementError, "Необходимо подтвердить согласие");
+    }
+    return showResult(agreementInput, agreementError, "");
+}
+
+function updateMessageCounter() {
+    if (!messageInput || !messageCounter) return;
+    messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
+
+function formatKyrgyzPhone(rawValue) {
+    let digits = rawValue.replace(/\D/g, "");
+    if (!digits) {
+        return "";
+    }
+    if (digits.startsWith("996")) {
+        digits = digits.slice(3);
+    }
+    digits = digits.slice(0, 9);
+    if (!digits) {
+        return "";
+    }
+
+    let formatted = `+996 (${digits.slice(0, 3)}`;
+    if (digits.length >= 3) {
+        formatted += ")";
+    }
+    if (digits.length > 3) {
+        formatted += ` ${digits.slice(3, 6)}`;
+    }
+    if (digits.length > 6) {
+        formatted += `-${digits.slice(6, 9)}`;
+    }
+    return formatted;
+}
+
+if (phoneInput) {
+    phoneInput.addEventListener("input", () => {
+        phoneInput.value = formatKyrgyzPhone(phoneInput.value);
+    });
+    phoneInput.addEventListener("blur", validatePhone);
+}
+
+if (nameInput) {
+    nameInput.addEventListener("input", validateName);
+    nameInput.addEventListener("blur", validateName);
+}
+
+if (emailInput) {
+    emailInput.addEventListener("input", validateEmail);
+    emailInput.addEventListener("blur", validateEmail);
+}
+
+if (serviceSelect) {
+    serviceSelect.addEventListener("change", validateService);
+    serviceSelect.addEventListener("blur", validateService);
+}
+
+if (messageInput) {
+    messageInput.addEventListener("input", () => {
+        updateMessageCounter();
+        validateMessage();
+    });
+    messageInput.addEventListener("blur", validateMessage);
+}
+
+if (agreementInput) {
+    agreementInput.addEventListener("change", validateAgreement);
+}
+
+function clearFormVisualState() {
+    const fields = [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementInput];
+    const errors = [nameError, emailError, phoneError, serviceError, messageError, agreementError];
+
+    fields.forEach((field) => {
+        if (!field) return;
+        field.classList.remove("invalid", "valid");
+        field.removeAttribute("aria-invalid");
+    });
+
+    errors.forEach((errEl) => {
+        if (errEl) {
+            errEl.textContent = "";
+        }
+    });
+
+    updateMessageCounter();
+}
+
+if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (formFeedback) {
+            formFeedback.textContent = "";
+            formFeedback.classList.remove("success", "error");
+        }
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+        const isServiceValid = validateService();
+        const isMessageValid = validateMessage();
+        const isAgreementValid = validateAgreement();
+
+        const allValid =
+            isNameValid &&
+            isEmailValid &&
+            isPhoneValid &&
+            isServiceValid &&
+            isMessageValid &&
+            isAgreementValid;
+
+        if (!allValid) {
+            if (formFeedback) {
+                formFeedback.textContent = "Проверьте выделенные поля формы.";
+                formFeedback.classList.add("error");
+            }
+            return;
+        }
+
+        const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
+        console.log("=== ЛР13: Данные формы ===", payload);
+
+        contactForm.reset();
+        clearFormVisualState();
+
+        if (formFeedback) {
+            formFeedback.textContent = "Заявка успешно сформирована локально (тестовый режим без сервера).";
+            formFeedback.classList.add("success");
+        }
+    });
+}
+
+const servicesListEl = document.querySelector("#services-list");
+if (servicesListEl) {
+    servicesListEl.addEventListener("click", (event) => {
+        const orderBtn = event.target.closest(".service-order-btn");
+        if (!orderBtn) return;
+
+        const chosenService = orderBtn.dataset.service || "";
+        if (serviceSelect && chosenService) {
+            serviceSelect.value = chosenService;
+            validateService();
+        }
+
+        if (contactForm) {
+            contactForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        if (nameInput) {
+            nameInput.focus();
+        }
+    });
+}
+
+updateMessageCounter();

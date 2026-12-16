@@ -536,7 +536,9 @@ background: white;
 border: 1px solid var(--border);
 border-radius: var(--radius);
 padding: 2rem;
-min-height: 17rem
+min-height: 17rem;
+display: flex;
+flex-direction: column
 }
 
 .service-icon {
@@ -567,7 +569,27 @@ font-size: 1.25rem
 .service-card p {
 line-height: 1.75;
 color: var(--muted);
-font-size: .9rem
+font-size: .9rem;
+margin-top: 0
+}
+
+.service-order-btn {
+margin-top: auto;
+align-self: flex-start;
+border: 1px solid var(--border);
+background: var(--lavender);
+color: var(--accent-dark);
+border-radius: .65rem;
+padding: .55rem .95rem;
+font-size: .82rem;
+font-weight: 800;
+transition: background-color .2s, color .2s, border-color .2s
+}
+
+.service-order-btn:hover {
+background: var(--accent);
+color: #fff;
+border-color: var(--accent)
 }
 
 .card-arrow {
@@ -1347,6 +1369,13 @@ background: white
 color: var(--muted)
 }
 
+.field-error {
+display: block;
+min-height: .15rem;
+color: #ffaaaa;
+font-size: .78rem
+}
+
 .contact-form input:focus-visible,
 .contact-form select:focus-visible,
 .contact-form textarea:focus-visible,
@@ -1470,6 +1499,18 @@ color: var(--ink);
 
 body.dark-theme .service-icon {
 background: #2f2a4d;
+}
+
+body.dark-theme .service-order-btn {
+background: #2b2847;
+border-color: #423c6e;
+color: #d6c9ff;
+}
+
+body.dark-theme .service-order-btn:hover {
+background: var(--accent);
+color: #fff;
+border-color: var(--accent);
 }
 
 body.dark-theme .ticker {
