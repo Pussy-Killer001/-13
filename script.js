@@ -1,15 +1,3 @@
-// ==========================================
-// ЗАДАНИЕ 1. Находим исходные блоки
-// В index.html: .hero, #about, #statistics, #contact
-// Будущие свойства объекта developer (шесть):
-// name, position, age, projectCount, monthsLearning, isAvailable
-// (вложенный объект contacts добавим отдельно в задании 4)
-// ==========================================
-
-
-// ==========================================
-// ЗАДАНИЕ 2. Создаём объект developer
-// ==========================================
 const developer = {
     name: "Ростислав",
     position: "Frontend Developer",
@@ -23,20 +11,12 @@ console.log("=== Задание 2 ===");
 console.log(developer.name);
 console.log(developer.position);
 
-
-// ==========================================
-// ЗАДАНИЕ 3. Проверяем типы
-// ==========================================
 console.log("=== Задание 3 ===");
-console.log(typeof developer.name); // string
-console.log(typeof developer.age); // number
-console.log(typeof developer.projectCount); // number
-console.log(typeof developer.isAvailable); // boolean
+console.log(typeof developer.name);
+console.log(typeof developer.age);
+console.log(typeof developer.projectCount);
+console.log(typeof developer.isAvailable);
 
-
-// ==========================================
-// ЗАДАНИЕ 4. Вложенный объект contacts
-// ==========================================
 developer.contacts = {
     email: "Rostislav_krutoi@gmail.com",
     phone: "+996 700 000 000",
@@ -48,34 +28,22 @@ console.log(developer.contacts.email);
 console.log(developer.contacts.phone);
 console.log(developer.contacts.city);
 
-
-// ==========================================
-// ЗАДАНИЕ 5. Квадратные скобки
-// ==========================================
 console.log("=== Задание 5 ===");
 const c = "name";
 developer.c = "kjhkjh";
 console.log(developer[c]);
 console.log(developer["contacts"]["city"]);
 
-
-// ==========================================
-// ЗАДАНИЕ 6. Изменяем свойства (тот же объект, без повторного const)
-// ==========================================
 console.log("=== Задание 6 ===");
 console.log("Прежняя профессия:", developer.position);
 developer.position = "JavaScript Developer";
-developer.projectCount += 1; // было 3, стало 4
+developer.projectCount += 1;
 developer["monthsLearning"] = 2;
 
 console.log(developer.position);
 console.log(developer.projectCount);
 console.log(developer.monthsLearning);
 
-
-// ==========================================
-// ЗАДАНИЕ 7. Добавляем новые свойства
-// ==========================================
 developer.status = "Учусь";
 developer.contacts["telegram"] = "@student_demo";
 
@@ -83,62 +51,38 @@ console.log("=== Задание 7 ===");
 console.log(developer.status);
 console.log(developer.contacts.telegram);
 
-
-// ==========================================
-// ЗАДАНИЕ 8. Проверяем наличие свойств через in
-// ==========================================
 console.log("=== Задание 8 ===");
-console.log("name" in developer); // true
-console.log("portfolioUrl" in developer); // false
-console.log("contacts" in developer); // true
-console.log("email" in developer.contacts); // true
+console.log("name" in developer);
+console.log("portfolioUrl" in developer);
+console.log("contacts" in developer);
+console.log("email" in developer.contacts);
 
-
-// ==========================================
-// ЗАДАНИЕ 9. Сравниваем undefined и null
-// ==========================================
 developer.middleName = undefined;
 developer.contacts.telegram = null;
 
 console.log("=== Задание 9 ===");
-console.log("middleName" in developer); // true
-console.log(developer.middleName === undefined); // true
-console.log("telegram" in developer.contacts); // true
-console.log(developer.contacts.telegram === null); // true
+console.log("middleName" in developer);
+console.log(developer.middleName === undefined);
+console.log("telegram" in developer.contacts);
+console.log(developer.contacts.telegram === null);
 
-
-// ==========================================
-// ЗАДАНИЕ 10. Удаляем временное свойство
-// ==========================================
 developer.tempNote = "Временная запись";
 delete developer.tempNote;
 
 console.log("=== Задание 10 ===");
-console.log("tempNote" in developer); // false
-console.log(developer.tempNote); // undefined
+console.log("tempNote" in developer);
+console.log(developer.tempNote);
 
-
-// ==========================================
-// ЗАДАНИЕ 11. Имя в .hero
-// ==========================================
 const devNameEl = document.querySelector("#developer-name");
 if (devNameEl) {
     devNameEl.textContent = "Привет! Я " + developer.name + " 👋";
 }
 
-
-// ==========================================
-// ЗАДАНИЕ 12. Профессия в .hero
-// ==========================================
 const devPositionEl = document.querySelector("#developer-position");
 if (devPositionEl) {
     devPositionEl.textContent = developer.position;
 }
 
-
-// ==========================================
-// ЗАДАНИЕ 13. Город и email в #about
-// ==========================================
 const devCityEl = document.querySelector("#developer-city");
 if (devCityEl) {
     devCityEl.textContent = "Город: " + developer.contacts.city;
@@ -149,10 +93,6 @@ if (devEmailEl) {
     devEmailEl.textContent = "Email: " + developer.contacts.email;
 }
 
-
-// ==========================================
-// ЗАДАНИЕ 14. Статистика #statistics
-// ==========================================
 const statProjectsEl = document.querySelector("#stat-projects");
 if (statProjectsEl) {
     statProjectsEl.textContent = developer.projectCount;
@@ -163,10 +103,6 @@ if (statExperienceEl) {
     statExperienceEl.textContent = developer.monthsLearning;
 }
 
-
-// ==========================================
-// ЗАДАНИЕ 15. Статус и итоговая проверка
-// ==========================================
 const devAvailabilityEl = document.querySelector("#developer-availability");
 if (devAvailabilityEl) {
     if (developer.isAvailable === true) {
@@ -179,62 +115,33 @@ if (devAvailabilityEl) {
 console.log("=== Задание 15 ===");
 console.log(developer.isAvailable);
 
-
-// ==========================================================================
-// ЛР9: МАССИВЫ И ЦИКЛЫ В JAVASCRIPT (ПРОЕКТ: GROWING LANDING)
-// ==========================================================================
-
-// --- Задание 1: Анализ Growing Landing ---
-// Через JS уже выводилось: базовое состояние объекта developer (из ЛР8).
-// Статичными оставались: список навыков в HTML и три карточки услуг в #services-list.
-
-
-// ==========================================================================
-// ЧАСТЬ I. МАССИВЫ И ИНДЕКСЫ (ЛР9)
-// ==========================================================================
-
-// Задание 2: Массив developer.skills
 developer.skills = ["HTML", "CSS", "JavaScript", "Git", "Figma"];
 
 console.log("=== ЛР9: Задание 2 ===");
 console.log(developer.skills);
 
-
-// Задание 3: Индексы массива
 console.log("=== ЛР9: Задание 3 ===");
 console.log("Первый навык:", developer.skills[0]);
 console.log("Третий навык:", developer.skills[2]);
 console.log("Последний навык:", developer.skills[developer.skills.length - 1]);
 
-
-// Задание 4: Изменяем элемент
 console.log("=== ЛР9: Задание 4 ===");
 const oldSkill = developer.skills[2];
 developer.skills[2] = "TypeScript";
 console.log("До изменения:", oldSkill);
 console.log("После изменения:", developer.skills[2]);
-developer.skills[2] = "JavaScript"; // Возвращаем исходное значение обратно
+developer.skills[2] = "JavaScript";
 
-
-// Задание 5: length и статистика
 const skillsCountEl = document.querySelector("#stat-skills");
 if (skillsCountEl) {
     skillsCountEl.textContent = developer.skills.length;
 }
 
-
-// ==========================================================================
-// ЧАСТЬ II. МЕТОДЫ И ЦИКЛЫ (ЛР9)
-// ==========================================================================
-
-// Задание 6: Метод push() (добавление элемента в конец)
 console.log("=== ЛР9: Задание 6 ===");
 developer.skills.push("React");
 console.log("Длина массива после push:", developer.skills.length);
 console.log("Добавленный элемент:", developer.skills[developer.skills.length - 1]);
 
-
-// Задание 7: Метод pop() (удаление последнего элемента)
 console.log("=== ЛР9: Задание 7 ===");
 const removedSkill = developer.skills.pop();
 console.log("Удаленный навык:", removedSkill);
@@ -243,15 +150,11 @@ if (skillsCountEl) {
     skillsCountEl.textContent = developer.skills.length;
 }
 
-
-// Задание 8: Классический цикл for
 console.log("=== ЛР9: Задание 8 ===");
 for (let i = 0; i < developer.skills.length; i++) {
     console.log(`Индекс ${i}: ${developer.skills[i]}`);
 }
 
-
-// Задание 9: Циклы while и for...of
 console.log("=== ЛР9: Задание 9 (while) ===");
 let w = 0;
 while (w < developer.skills.length) {
@@ -264,12 +167,6 @@ for (const skill of developer.skills) {
     console.log(`for...of: ${skill}`);
 }
 
-
-// ==========================================================================
-// ЧАСТЬ III. МАССИВ ОБЪЕКТОВ И КАРТОЧКИ УСЛУГ (ЛР9)
-// ==========================================================================
-
-// Задание 11: Массив объектов developer.services (с id для связи с формой заказа)
 developer.services = [
     {
         id: "landing",
@@ -301,40 +198,30 @@ console.log("=== ЛР9: Задание 11 ===");
 console.log("Первый заголовок:", developer.services[0].title);
 console.log("Количество услуг:", developer.services.length);
 
-
-// ==========================================================================
-// ЛР10: ФУНКЦИИ В JAVASCRIPT
-// ==========================================================================
-
-// 01
 function sayHello() {
     console.log("Привет, Growing Landing!");
 }
 sayHello();
 sayHello();
 
-// 02
 function greet(name) {
     console.log("Привет, " + name);
 }
 greet("Айбек");
 greet("Алина");
 
-// 03
 function calculateTotal(price, quantity) {
     return price * quantity;
 }
 const total = calculateTotal(500, 3);
 console.log(total);
 
-// 04
 function calculateDiscount(price, percent) {
     return price - (price * percent) / 100;
 }
 const finalPrice = calculateDiscount(1000, 15);
 console.log(finalPrice);
 
-// 05
 function printNumber() {
     console.log(10);
 }
@@ -346,24 +233,20 @@ const b = returnNumber();
 console.log(a);
 console.log(b);
 
-// 06
 function getDeveloperInfo() {
     const info = "Разработчик: " + developer.name;
     return info;
 }
 console.log(getDeveloperInfo());
 
-// 07
 const getProjectCount = function () {
     return developer.projectCount;
 };
 console.log(getProjectCount());
 
-// 08
 const getExperience = () => developer.monthsLearning;
 console.log(getExperience());
 
-// 09
 function first() {
     return "JavaScript";
 }
@@ -373,7 +256,6 @@ const second = function () {
 const third = () => "JavaScript";
 console.log(first(), second(), third());
 
-// 10
 function showSkills(skills) {
     for (let i = 0; i < skills.length; i++) {
         console.log(skills[i]);
@@ -381,7 +263,6 @@ function showSkills(skills) {
 }
 showSkills(developer.skills);
 
-// 11
 function createSkillTag(skill) {
     const span = document.createElement("span");
     span.classList.add("skill");
@@ -389,7 +270,6 @@ function createSkillTag(skill) {
     return span;
 }
 
-// 12
 function renderSkills(skills) {
     const skillsList = document.querySelector("#skills-list");
     if (!skillsList) return;
@@ -401,7 +281,6 @@ function renderSkills(skills) {
     }
 }
 
-// 13
 function createServiceCard(service, index) {
     const card = document.createElement("article");
     card.classList.add("service-card");
@@ -420,15 +299,21 @@ function createServiceCard(service, index) {
     const desc = document.createElement("p");
     desc.textContent = service.description;
 
+    const orderBtn = document.createElement("button");
+    orderBtn.type = "button";
+    orderBtn.classList.add("service-order-btn");
+    orderBtn.dataset.service = service.id;
+    orderBtn.textContent = "Заказать ↗";
+
     card.appendChild(icon);
     card.appendChild(number);
     card.appendChild(title);
     card.appendChild(desc);
+    card.appendChild(orderBtn);
 
     return card;
 }
 
-// 14
 function renderServices(services) {
     const servicesList = document.querySelector("#services-list");
     if (!servicesList) return;
@@ -440,17 +325,10 @@ function renderServices(services) {
     }
 }
 
-// 15
 developer.services[0].title = "Шаринган";
 renderSkills(developer.skills);
 renderServices(developer.services);
 
-
-// ==========================================================================
-// ЛР11: СОБЫТИЯ И ИНТЕРАКТИВНОСТЬ В JAVASCRIPT (15 ЗАДАНИЙ)
-// ==========================================================================
-
-// --- Задание 01. Проверка исходной страницы ---
 const headerEl = document.querySelector(".header");
 const faqSectionEl = document.querySelector("#faq");
 const reviewsSectionEl = document.querySelector("#reviews");
@@ -460,15 +338,11 @@ console.log("Шапка найдена:", Boolean(headerEl));
 console.log("Блок FAQ найден:", Boolean(faqSectionEl));
 console.log("Блок отзывов найден:", Boolean(reviewsSectionEl));
 
-
-// --- Задание 02. Находим кнопку темы ---
 const themeBtn = document.querySelector(".theme-toggle");
 
 console.log("=== ЛР11: Задание 02 ===");
 console.log("Кнопка темы:", themeBtn);
 
-
-// --- Задание 03. Реакция на click (проверка event.type и event.target) ---
 if (themeBtn) {
     themeBtn.addEventListener("click", (event) => {
         console.log("=== ЛР11: Задание 03 ===");
@@ -477,8 +351,6 @@ if (themeBtn) {
     });
 }
 
-
-// --- Задание 04 и Задание 05. Переключаем тему, иконку и aria-атрибуты ---
 function updateThemeButton() {
     if (!themeBtn) return;
 
@@ -500,8 +372,6 @@ if (themeBtn) {
     });
 }
 
-
-// --- Задание 06. Исследуем FAQ ---
 const faqQuestions = document.querySelectorAll(".faq-question");
 
 console.log("=== ЛР11: Задание 06 ===");
@@ -511,8 +381,6 @@ for (const questionBtn of faqQuestions) {
     console.log("Вопрос FAQ:", questionBtn.textContent.trim());
 }
 
-
-// --- Задание 07, 08, 09 и 10. Аккордеон FAQ (один открытый ответ, + / −, aria-expanded) ---
 faqQuestions.forEach((btn, index) => {
     const item = btn.closest(".faq-item");
     const answer = item ? item.querySelector(".faq-answer") : null;
@@ -557,8 +425,6 @@ faqQuestions.forEach((btn, index) => {
     });
 });
 
-
-// --- Задание 11. Массив отзывов и currentIndex ---
 const reviews = [
     {
         text: "«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»",
@@ -588,8 +454,6 @@ let currentIndex = 0;
 console.log("=== ЛР11: Задание 11 ===");
 console.log("Текущий отзыв (индекс 0):", reviews[currentIndex]);
 
-
-// --- Задание 12. Функция renderSlide() (без innerHTML) ---
 const reviewTextEl = document.querySelector("#review-text");
 const reviewAuthorEl = document.querySelector("#review-author");
 const reviewRoleEl = document.querySelector("#review-role");
@@ -626,22 +490,16 @@ function renderSlide() {
     }
 }
 
-
-// --- Задание 13. Функция nextSlide() ---
 function nextSlide() {
     currentIndex = (currentIndex + 1) % reviews.length;
     renderSlide();
 }
 
-
-// --- Задание 14. Функция prevSlide() ---
 function prevSlide() {
     currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
     renderSlide();
 }
 
-
-// --- Задание 15. Подключение кнопок слайдера и первичный рендер ---
 const prevReviewBtn = document.querySelector("#prev-review");
 const nextReviewBtn = document.querySelector("#next-review");
 
@@ -654,11 +512,6 @@ if (nextReviewBtn) {
 }
 
 renderSlide();
-
-
-// ==========================================================================
-// ЛР12: МЕТОДЫ МАССИВОВ, ФИЛЬТРЫ, СОРТИРОВКА И ПОРТФОЛИО
-// ==========================================================================
 
 const projects = [
     {
@@ -786,26 +639,22 @@ const projects = [
 console.log("=== ЛР12: Задание 01 ===");
 console.log("Всего проектов в массиве:", projects.length);
 
-// --- Задание 04. Названия проектов (метод map) ---
 const projectTitles = projects.map((project) => project.title);
 console.log("=== ЛР12: Задание 04 ===");
 console.log("Названия проектов:", projectTitles);
 
-// --- Задание 05. Проект по ID (метод find) ---
 const foundProject = projects.find((project) => project.id === 3);
 const missingProject = projects.find((project) => project.id === 999);
 console.log("=== ЛР12: Задание 05 ===");
 console.log("Найденный проект (id=3):", foundProject);
 console.log("Отсутствующий проект (id=999):", missingProject);
 
-// --- Задание 06. Проверка технологии (методы some и includes) ---
 const hasReactProject = projects.some((project) => project.technologies.includes("React"));
 const hasPythonProject = projects.some((project) => project.technologies.includes("Python"));
 console.log("=== ЛР12: Задание 06 ===");
 console.log("Есть ли проект с React:", hasReactProject);
 console.log("Есть ли проект с Python:", hasPythonProject);
 
-// --- Задание 07. Создание DOM-карточки проекта (без innerHTML + SVG-заглушка) ---
 function createProjectCard(project) {
     const card = document.createElement("article");
     card.classList.add("project-card");
@@ -868,7 +717,6 @@ function createProjectCard(project) {
     return card;
 }
 
-// --- Задание 08. Динамический вывод карточек ---
 const projectsListEl = document.getElementById("projects-list");
 
 function renderProjects(projectsList, limit = 4) {
@@ -883,7 +731,19 @@ function renderProjects(projectsList, limit = 4) {
     });
 }
 
-// --- Задание 09. Фильтрация по категориям ---
+function searchProjects(projectsList, searchQuery = "") {
+    const normalized = searchQuery.trim().toLowerCase();
+    if (!normalized) {
+        return projectsList;
+    }
+
+    return projectsList.filter((project) =>
+        project.title.toLowerCase().includes(normalized) ||
+        project.description.toLowerCase().includes(normalized) ||
+        project.technologies.some((tech) => tech.toLowerCase().includes(normalized))
+    );
+}
+
 function filterProjects(projectsList, category = "all") {
     if (category === "all") {
         return projectsList;
@@ -891,7 +751,6 @@ function filterProjects(projectsList, category = "all") {
     return projectsList.filter((project) => project.category === category);
 }
 
-// --- Задание 10. Фильтрация по технологиям ---
 function filterByTechnology(projectsList, technology = "all") {
     if (technology === "all") {
         return projectsList;
@@ -899,7 +758,6 @@ function filterByTechnology(projectsList, technology = "all") {
     return projectsList.filter((project) => project.technologies.includes(technology));
 }
 
-// --- Задание 11. Сортировка проектов ---
 function sortProjects(projectsList, sortBy = "default") {
     const result = [...projectsList];
 
@@ -923,7 +781,6 @@ function sortProjects(projectsList, sortBy = "default") {
     return result;
 }
 
-// --- Задание 12. Счётчик проектов ---
 const countEl = document.getElementById("count");
 
 function updateCounter(count) {
@@ -932,7 +789,7 @@ function updateCounter(count) {
     countEl.textContent = `Найдено: ${count} из ${projects.length} (показано ${shownCount})`;
 }
 
-// --- Задание 13 и 15. Единое состояние приложения ---
+let query = "";
 let category = "all";
 let technology = "all";
 let sortBy = "default";
@@ -946,7 +803,6 @@ function showMore() {
     updateProjects();
 }
 
-// --- Задание 14. Пустое состояние (Empty State) и скрытие кнопки «Показать ещё» ---
 function updateEmptyState(filteredProjects) {
     const isEmpty = filteredProjects.length === 0;
 
@@ -958,9 +814,9 @@ function updateEmptyState(filteredProjects) {
     }
 }
 
-// --- Задание 15. Главная функция обновления интерфейса (конвейер) ---
 function updateProjects() {
-    const byCategory = filterProjects(projects, category);
+    const bySearch = searchProjects(projects, query);
+    const byCategory = filterProjects(bySearch, category);
     const byTech = filterByTechnology(byCategory, technology);
     const sorted = sortProjects(byTech, sortBy);
 
@@ -969,9 +825,30 @@ function updateProjects() {
     updateEmptyState(sorted);
 }
 
+const searchInputEl = document.getElementById("project-search");
+const clearSearchBtn = document.getElementById("clear-search");
 const categoryButtons = document.querySelectorAll("#project-filters .category");
 const techSelectEl = document.getElementById("tech");
 const sortSelectEl = document.getElementById("sort");
+
+if (searchInputEl) {
+    searchInputEl.addEventListener("input", () => {
+        query = searchInputEl.value;
+        limit = 4;
+        updateProjects();
+    });
+}
+
+if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+        if (searchInputEl) {
+            searchInputEl.value = "";
+        }
+        query = "";
+        limit = 4;
+        updateProjects();
+    });
+}
 
 categoryButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
