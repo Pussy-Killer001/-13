@@ -663,7 +663,7 @@ function createProjectCard(project) {
     img.classList.add("project-card__image");
     img.alt = project.title;
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#f2efff"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#5b3ad7" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="800">${project.title}</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#737588" font-family="DM Sans, Arial, sans-serif" font-size="20">${project.category.toUpperCase()} · ${project.year}</text></svg>`;
+    const svg = `<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#f2efff"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#5b3ad7" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="800">${project.title}</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#737588" font-family="DM Sans, Arial, sans-serif" font-size="20">${project.category.toUpperCase()} · ${project.year}</text></svg>`;
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
     const body = document.createElement("div");
