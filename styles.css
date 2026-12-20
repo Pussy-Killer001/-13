@@ -1,4 +1,4 @@
-@import url('[https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap)');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
 --ink: #202235;
@@ -14,6 +14,11 @@
 
 *, *::before, *::after {
 box-sizing: border-box
+}
+
+/* ЛР14 Задание 14: корректная работа атрибута hidden при наличии display-правил */
+[hidden] {
+display: none !important
 }
 
 html {
@@ -883,6 +888,53 @@ font-weight: 600
 margin-top: .4rem
 }
 
+/* ЛР14 Задание 14: стили блока статуса и состояний loading / success / error */
+.form-status {
+display: flex;
+align-items: center;
+gap: .6rem;
+padding: .85rem 1rem;
+border-radius: .7rem;
+font-size: .9rem;
+font-weight: 700;
+border: 1px solid transparent
+}
+
+.form-status.loading {
+background: #eef2ff;
+color: #4f46e5;
+border-color: #c7d2fe
+}
+
+.form-status.success {
+background: #ecfdf5;
+color: #15803d;
+border-color: #a7f3d0
+}
+
+.form-status.error {
+background: #fef2f2;
+color: #b91c1c;
+border-color: #fecaca
+}
+
+.spinner {
+display: inline-block;
+width: 1rem;
+height: 1rem;
+flex-shrink: 0;
+border: 3px solid #c7d2fe;
+border-top-color: #7c3aed;
+border-radius: 50%;
+animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+to {
+transform: rotate(360deg)
+}
+}
+
 .form-feedback {
 margin: .3rem 0 0;
 font-size: .9rem;
@@ -1611,6 +1663,45 @@ color: #fff;
 border-color: var(--accent);
 }
 
+/* ЛР14 Задание 07–08: кнопка сердечка в карточке проекта и фильтр избранного */
+.favorites-toggle.active {
+background: #e11d48;
+color: #fff;
+border-color: #e11d48;
+}
+
+.project-card__header-right {
+display: flex;
+align-items: center;
+gap: .5rem;
+}
+
+.favorite-btn {
+display: inline-grid;
+place-items: center;
+width: 2.1rem;
+height: 2.1rem;
+border-radius: 50%;
+border: 1px solid var(--border);
+background: var(--soft);
+color: #9ca3af;
+font-size: 1.05rem;
+line-height: 1;
+transition: transform .15s, color .15s, border-color .15s, background-color .15s;
+}
+
+.favorite-btn:hover {
+transform: scale(1.06);
+border-color: #fda4af;
+color: #e11d48;
+}
+
+.favorite-btn.is-favorite {
+background: #ffe4e6;
+border-color: #fda4af;
+color: #e11d48;
+}
+
 .portfolio-selects {
 display: flex;
 flex-wrap: wrap;
@@ -1767,7 +1858,8 @@ display: none !important;
 
 body.dark-theme .category,
 body.dark-theme .select-field select,
-body.dark-theme .project-card {
+body.dark-theme .project-card,
+body.dark-theme .favorite-btn {
 background: #232238;
 color: var(--ink);
 border-color: var(--border);
@@ -1777,6 +1869,18 @@ body.dark-theme .category.active {
 background: var(--accent);
 color: #fff;
 border-color: var(--accent);
+}
+
+body.dark-theme .favorites-toggle.active {
+background: #e11d48;
+color: #fff;
+border-color: #e11d48;
+}
+
+body.dark-theme .favorite-btn.is-favorite {
+background: #4c1d2e;
+border-color: #be123c;
+color: #fda4af;
 }
 
 body.dark-theme .tech-tag {
