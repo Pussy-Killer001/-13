@@ -15,3 +15,26 @@
 1. Склонируйте репозиторий:
    ```bash
    git clone https://github.com/Pussy-Killer001/-13.git
+   # Growing Landing
+
+Учебный проект портфолио веб-разработчика (Лабораторная работа №15: Fetch API, ES Modules и GitHub Pages).
+
+## Технологии
+- HTML5, CSS3 (адаптивная сетка, тёмная тема)
+- Vanilla JavaScript (ES Modules, `fetch`, `async/await`, `Promise.all` / `Promise.allSettled`)
+- Локальные JSON-данные (`data/projects.json`, `data/services.json`, `data/reviews.json`)
+- Внешний REST API: [JSONPlaceholder](https://jsonplaceholder.typicode.com/)
+
+## Функционал
+- Загрузка проектов, услуг и отзывов из JSON с состояниями `Loading`, `Error`, `Empty`, `Success` и кнопкой **Повторить**
+- Поиск (с debounce), фильтры по категории/технологии/избранному, сортировка и догрузка проектов
+- Раздел **Blog** с авторами, поиском, фильтром, пагинацией и кэшируемыми комментариями
+- Форма обратной связи с валидацией, маской `+996` и сохранением черновика в `localStorage`
+- Переключатель темы (`localStorage`), FAQ-аккордеон и счётчик визитов вкладки (`sessionStorage`)
+
+## Запуск через Live Server
+1. Откройте папку `lab 6/java` в редакторе.
+2. Запустите локальный HTTP-сервер (например, Live Server на порту `5500`; открытие через `file://` не подходит для ES Modules и `fetch`).
+
+## Публикация
+- GitHub Pages: (https://github.com/Pussy-Killer001/-13.git) 

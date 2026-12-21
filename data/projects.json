@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Coffee House",
+    "description": "Атмосферный лендинг кофейни с меню и картой проезда.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/project-1.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Travel Kyrgyz",
+    "description": "Промо-страница туристических маршрутов по Иссык-Кулю и горам.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-2.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Fitness Club",
+    "description": "Одностраничный сайт спортивного клуба с расписанием тренировок.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/project-3.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Creative Studio",
+    "description": "Лендинг дизайн-студии с презентацией услуг и контактами.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 4,
+    "year": 2023,
+    "image": "images/project-4.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Smart Shop",
+    "description": "Интернет-магазин электроники с каталогом и корзиной товаров.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-5.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Book Store",
+    "description": "Онлайн-витрина книжного магазина с жанровыми подборками.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/project-6.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Sneaker Market",
+    "description": "Магазин спортивной обуви с выбором размера и фильтрацией.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/project-7.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Eco Food",
+    "description": "Сервис заказа фермерских продуктов с карточками наборов.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS"],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/project-8.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Task Manager",
+    "description": "Веб-приложение для управления задачами и статусами проектов.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-9.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Weather Board",
+    "description": "Интерактивный прогноз погоды по городам с почасовой шкалой.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/project-10.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Budget Tracker",
+    "description": "Калькулятор личных расходов и доходов с категориями трат.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/project-11.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Note Pad",
+    "description": "Минималистичное приложение для быстрых заметок в браузере.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/project-12.jpg"
+  }
+]

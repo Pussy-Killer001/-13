@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
 <title>Growing Landing — портфолио</title>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="./styles.css">
+<!-- ЛР15: подключаем только точку входа ES Modules (запуск через HTTP-сервер, не file://) -->
+<script type="module" src="./js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -19,6 +20,8 @@ aria-label="Открыть или закрыть меню"><span></span><span></
 <a href="about.html">Обо мне</a>
 <a href="#services">Услуги</a>
 <a href="#projects">Проекты</a>
+<!-- ЛР15 Задание 09: пункт меню для раздела Blog -->
+<a href="#blog">Blog</a>
 <a href="#contact">Контакты</a>
 </nav>
 <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Переключить на тёмную тему"
@@ -100,7 +103,13 @@ class="about-link-placeholder">Подробнее обо мне ↗ <small>по�
 <div class="section-heading">
 <div><p class="section-label">02 / Чем занимаюсь</p>
 <h2>Что я могу <em>создать.</em></h2></div>
-<p class="section-intro">Карточки выводятся динамически из массива объектов через JavaScript.</p></div>
+<p class="section-intro">Карточки выводятся динамически из JSON через JavaScript.</p></div>
+
+<!-- ЛР15 Задания 06–07: состояния Loading / Error / Empty и Retry для услуг -->
+<div class="async-toolbar">
+<p class="async-status" id="services-status" role="status" hidden></p>
+<button class="button button-outline retry-btn" id="services-retry" type="button" hidden>Повторить</button>
+</div>
 
 <div class="cards" id="services-list"></div>
 </div>
@@ -110,7 +119,7 @@ class="about-link-placeholder">Подробнее обо мне ↗ <small>по�
 <div class="section-heading">
 <div><p class="section-label">03 / Портфолио</p>
 <h2>Мои <em>проекты.</em></h2></div>
-<p class="section-intro">Карточки формируются динамически из массива объектов. Доступны поиск, фильтрация по
+<p class="section-intro">Карточки формируются динамически из JSON. Доступны поиск, фильтрация по
 категориям и технологиям, а также сортировка.</p>
 </div>
 
@@ -162,6 +171,12 @@ placeholder="Название, описание, стек..."
 </div>
 </div>
 </div>
+</div>
+
+<!-- ЛР15 Задания 06–07: состояния Loading / Error / Empty и Retry для проектов -->
+<div class="async-toolbar">
+<p class="async-status" id="projects-status" role="status" hidden></p>
+<button class="button button-outline retry-btn" id="projects-retry" type="button" hidden>Повторить</button>
 </div>
 
 <p class="projects-count" id="count"></p>
@@ -229,6 +244,13 @@ placeholder="Название, описание, стек..."
 <div><p class="section-label">06 / Отзывы</p>
 <h2>Что говорят <em>обо мне.</em></h2></div>
 <p class="section-intro">Интерактивный слайдер отзывов на JavaScript с автопрокруткой каждые 5 секунд.</p></div>
+
+<!-- ЛР15 Задания 06–07: состояния Loading / Error / Empty и Retry для отзывов -->
+<div class="async-toolbar">
+<p class="async-status" id="reviews-status" role="status" hidden></p>
+<button class="button button-outline retry-btn" id="reviews-retry" type="button" hidden>Повторить</button>
+</div>
+
 <div class="reviews-slider">
 <div class="review-card" id="review-card">
 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
@@ -250,9 +272,36 @@ id="review-role">Учебный отзыв (вымышленный)</span></div>
 </div>
 </section>
 
-<section class="section container greeting-section" id="greeting-section">
-<div class="greeting-card">
-<div><p class="section-label">07 / Приветствие</p>
+<!-- ЛР15 Задания 09–10: раздел Blog (публикации, авторы и комментарии из JSONPlaceholder) -->
+<section class="section container" id="blog">
+<div class="section-heading">
+<div><p class="section-label">07 / Блог</p>
+<h2><em>Blog</em> из внешнего API.</h2></div>
+<p class="section-intro">Публикации и авторы загружаются из JSONPlaceholder. Поддерживаются поиск, фильтр автора, догрузка и комментарии.</p>
+</div>
+
+<div class="blog-controls">
+<input id="blog-search" type="search" placeholder="Поиск по заголовку...">
+<select id="blog-author" aria-label="Автор">
+<option value="all">Все авторы</option>
+</select>
+</div>
+
+<div class="async-toolbar">
+<p class="async-status" id="blog-status" role="status" hidden></p>
+<button class="button button-outline retry-btn" id="blog-retry" type="button" hidden>Повторить</button>
+</div>
+
+<div class="blog-grid" id="blog-list"></div>
+
+<div class="projects-actions">
+<button class="button button-outline" id="blog-more" type="button" hidden>Показать ещё</button>
+</div>
+</section>
+
+<section class="section section-soft greeting-section" id="greeting-section">
+<div class="container greeting-card">
+<div><p class="section-label">08 / Приветствие</p>
 <h2>Давайте <em>знакомиться.</em></h2>
 <p id="greeting-message" aria-live="polite">Привет, будущий разработчик! 👋</p></div>
 <div class="greeting-input"><label for="visitor-name">Как вас зовут?</label>
@@ -267,7 +316,7 @@ id="review-role">Учебный отзыв (вымышленный)</span></div>
 <section class="section contact-section" id="contact">
 <div class="container contact-grid">
 <div>
-<p class="section-label">08 / Контакты</p>
+<p class="section-label">09 / Контакты</p>
 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
 <p>Заполните форму обратной связи: укажите имя, email, номер телефона Кыргызстана (+996), выберите услугу и опишите задачу.</p>
 <a href="mailto:hello@example.com" class="contact-email">hello@example.com ↗</a>
